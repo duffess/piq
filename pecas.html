@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>piq. — peças em tamanho real</title>
+<link rel="icon" href="logo/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/marca.css">
+<style>
+  /* Cada peça tem o tamanho real em px. Abra pecas.html?p=<id> para ver uma só em 100% e exportar (print da tela ou do navegador). */
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#d9d8d1;font-family:var(--corpo);color:var(--tinta)}
+  body.uma{background:transparent}
+  .indice{padding:40px;font:400 16px/1.6 var(--corpo)}
+  .indice a{color:inherit}
+  .peca{position:relative;overflow:hidden;flex:none}
+  body:not(.uma) .peca{display:none}
+  body.uma .peca:not(.ativa){display:none}
+
+  /* ---------- perfil ---------- */
+  #perfil{width:1080px;height:1080px;background:transparent}
+  #perfil img{width:100%;height:100%}
+
+  /* ---------- posts 1080 × 1350 ---------- */
+  .post{width:1080px;height:1350px;padding:88px;display:flex;flex-direction:column;justify-content:space-between}
+  .topo-peca{display:flex;justify-content:space-between;align-items:center;font-size:30px}
+  .topo-peca img{height:64px}
+  .pe{display:flex;justify-content:space-between;align-items:flex-end;font-size:26px}
+
+  /* ---------- story / reels 1080 × 1920 ---------- */
+  .alto{width:1080px;height:1920px;padding:220px 96px 300px;display:flex;flex-direction:column;justify-content:space-between}
+
+  /* ---------- whatsapp capa 1920 × 1080 ---------- */
+  #whatsapp-capa{width:1920px;height:1080px}
+
+  /* ---------- catálogo 1080 × 1080 ---------- */
+  .quad{width:1080px;height:1080px;padding:80px;display:flex;flex-direction:column;justify-content:space-between}
+
+  /* ---------- destaques ---------- */
+  .destaque{width:1080px;height:1920px;display:flex;align-items:center;justify-content:center}
+  .destaque .disco{width:760px;height:760px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:30px}
+
+  /* ---------- reels: animação ---------- */
+  @keyframes cola{0%{transform:translateY(-140%) rotate(-14deg);opacity:0}55%{opacity:1}70%{transform:translateY(4%) rotate(-6deg)}100%{transform:translateY(0) rotate(-6deg)}}
+  @keyframes engorda{0%{font-variation-settings:"wght" 200;opacity:0}20%{opacity:1}60%,100%{font-variation-settings:"wght" 800}}
+  @keyframes cai{0%{transform:translateY(-900px)}60%{transform:translateY(0)}72%{transform:translateY(-60px)}84%{transform:translateY(0)}92%{transform:translateY(-14px)}100%{transform:translateY(0)}}
+  @keyframes sobe{0%{transform:translateY(60px);opacity:0}100%{transform:translateY(0);opacity:1}}
+  @keyframes pula{0%,100%{transform:translateY(0)}50%{transform:translateY(-40px)}}
+  .anima .a-fita{animation:cola .9s cubic-bezier(.2,.8,.2,1) both .2s}
+  .anima .a-peso{animation:engorda 1.4s cubic-bezier(.3,.7,.2,1) both .5s}
+  .anima .a-ponto{display:inline-block;animation:cai 1.1s cubic-bezier(.4,0,.6,1) both 1.6s}
+  .anima .a-sobe{animation:sobe .7s cubic-bezier(.2,.8,.2,1) both 2.4s}
+  .anima .a-pula{animation:pula 1.2s ease-in-out infinite 1s}
+</style>
+</head>
+<body>
+
+<div class="indice" id="indice">
+  <h1 class="titulo" style="font-size:48px;margin-bottom:16px">piq. — peças</h1>
+  <p>Abra uma peça em tamanho real:</p>
+  <ul style="margin:12px 0 0 20px" id="lista"></ul>
+</div>
+
+<!-- =============== INSTAGRAM · PERFIL =============== -->
+<section class="peca" id="perfil" data-nome="Instagram · foto de perfil (1080 × 1080)">
+  <img src="logo/perfil-instagram.svg" alt="p. — símbolo do piq.">
+</section>
+
+<!-- =============== INSTAGRAM · POST 1 =============== -->
+<section class="peca post s-papel grao" id="post-previa" data-nome="Instagram · post: assinatura (1080 × 1350)">
+  <div class="fita" style="width:300px;height:70px;top:220px;right:-40px;transform:rotate(8deg)"></div>
+  <div class="topo-peca"><img src="logo/piq-tinta.svg" alt="piq."><span class="rotulo">01 / sites</span></div>
+  <div>
+    <span class="carimbo" style="font-size:40px;margin-bottom:56px">feito do zero</span>
+    <h2 class="titulo" style="font-size:150px;margin-top:40px">Seu negócio<br>no pique.</h2>
+    <p style="font-size:34px;line-height:1.45;margin-top:48px;max-width:20em;font-weight:300">Site sob medida, ligado direto no seu WhatsApp. No ar em 5 a 7 dias.</p>
+  </div>
+  <div class="pe"><span class="rotulo">se fala pique</span><span class="botao" style="font-size:30px">Chama no WhatsApp</span></div>
+</section>
+
+<!-- =============== INSTAGRAM · POST 2 =============== -->
+<section class="peca post s-tinta grao" id="post-preco" data-nome="Instagram · post: preço (1080 × 1350)">
+  <div class="topo-peca"><img src="logo/piq-cor-escuro.svg" alt="piq."><span class="rotulo">preço público</span></div>
+  <div>
+    <span class="rotulo" style="font-size:36px;color:var(--acido)">essencial</span>
+    <h2 class="titulo" style="font-size:200px;margin-top:24px;white-space:nowrap">R$ 997</h2>
+    <p style="font-size:34px;line-height:1.45;margin-top:40px;font-weight:300;max-width:20em">Página única, feita primeiro pro celular, com botão do WhatsApp e pronta pro Google. Até 6x sem juros.</p>
+  </div>
+  <div class="pe"><span class="rotulo" style="color:var(--xerox)">no ar em 5 a 7 dias</span><span class="botao" style="font-size:30px">Quero o meu</span></div>
+</section>
+
+<!-- =============== CARROSSEL =============== -->
+<section class="peca post s-acido" id="carrossel-1" data-nome="Carrossel 1/4 · capa (1080 × 1350)">
+  <div class="topo-peca"><img src="logo/piq-tinta.svg" alt="piq."><span class="rotulo">1 / 4</span></div>
+  <h2 class="titulo" style="font-size:150px">Como<br>funciona.</h2>
+  <div class="pe"><span class="rotulo">3 passos</span><span class="rotulo">arrasta →</span></div>
+</section>
+<section class="peca post s-papel grao" id="carrossel-2" data-nome="Carrossel 2/4 (1080 × 1350)">
+  <div class="topo-peca"><span class="rotulo" style="font-size:120px">01</span><span class="rotulo">2 / 4</span></div>
+  <div><h2 class="titulo" style="font-size:120px">A gente<br>conversa.</h2>
+  <p style="font-size:36px;line-height:1.45;margin-top:40px;font-weight:300;max-width:19em">Pelo WhatsApp, direto com quem vai fazer o seu site. Resposta no mesmo dia.</p></div>
+  <img src="mascote/pingo-acenando.svg" alt="" style="position:absolute;right:70px;top:230px;width:330px;transform:rotate(6deg)">
+</section>
+<section class="peca post s-papel grao" id="carrossel-3" data-nome="Carrossel 3/4 (1080 × 1350)">
+  <div class="topo-peca"><span class="rotulo" style="font-size:120px">02</span><span class="rotulo">3 / 4</span></div>
+  <div><h2 class="titulo" style="font-size:120px">A gente<br>faz.</h2>
+  <p style="font-size:36px;line-height:1.45;margin-top:40px;font-weight:300;max-width:19em">Desenhado e programado do zero, sem modelo pronto. Com 3 rodadas de ajuste.</p></div>
+  <div class="fita" style="width:260px;height:64px;bottom:120px;right:-20px;transform:rotate(6deg)"></div>
+</section>
+<section class="peca post s-tinta grao" id="carrossel-4" data-nome="Carrossel 4/4 (1080 × 1350)">
+  <div class="topo-peca"><span class="rotulo" style="font-size:120px;color:var(--acido)">03</span><span class="rotulo">4 / 4</span></div>
+  <div><h2 class="titulo" style="font-size:120px">Tá no<br>ar.</h2>
+  <p style="font-size:36px;line-height:1.45;margin-top:40px;font-weight:300;max-width:19em">Em 5 a 7 dias, com o botão do WhatsApp pro seu cliente chamar.</p></div>
+  <div class="pe"><img src="logo/piq-cor-escuro.svg" alt="piq." style="height:72px"><span class="botao" style="font-size:30px">Chama no WhatsApp</span></div>
+</section>
+
+<!-- =============== STORY =============== -->
+<section class="peca alto s-tinta grao" id="story" data-nome="Instagram · story (1080 × 1920)">
+  <div class="topo-peca"><img src="logo/piq-cor-escuro.svg" alt="piq."><span class="rotulo">5 a 7 dias</span></div>
+  <div>
+    <div class="fita" style="position:relative;width:380px;height:80px;transform:rotate(-6deg);margin-bottom:60px"></div>
+    <h2 class="titulo" style="font-size:200px">No ar<br>em 7<br>dias<span style="color:var(--acido)">.</span></h2>
+    <p style="font-size:40px;line-height:1.45;margin-top:56px;font-weight:300">Site sob medida, ligado no seu WhatsApp.</p>
+  </div>
+  <span class="botao" style="font-size:40px;align-self:center">Chama no WhatsApp</span>
+</section>
+
+<!-- =============== DESTAQUES =============== -->
+<section class="peca destaque s-tinta" id="destaque-planos" data-nome="Capa de destaque · planos (1080 × 1920)">
+  <div class="disco s-acido"><span class="titulo" style="font-size:260px">R$</span><span class="rotulo" style="font-size:56px">planos</span></div>
+</section>
+<section class="peca destaque s-tinta" id="destaque-como" data-nome="Capa de destaque · como funciona (1080 × 1920)">
+  <div class="disco s-acido"><span class="titulo" style="font-size:240px">1·2·3</span><span class="rotulo" style="font-size:56px">como</span></div>
+</section>
+<section class="peca destaque s-tinta" id="destaque-sites" data-nome="Capa de destaque · sites (1080 × 1920)">
+  <div class="disco s-acido"><img src="logo/p-tinta.svg" alt="" style="height:300px"><span class="rotulo" style="font-size:56px">sites</span></div>
+</section>
+<section class="peca destaque s-tinta" id="destaque-fala" data-nome="Capa de destaque · fala com a gente (1080 × 1920)">
+  <div class="disco s-acido"><img src="mascote/pingo-acenando.svg" alt="" style="height:380px"><span class="rotulo" style="font-size:56px">fala</span></div>
+</section>
+
+<!-- =============== WHATSAPP CAPA (meio e centro de baixo livres) =============== -->
+<section class="peca s-papel grao" id="whatsapp-capa" data-nome="WhatsApp Business · capa (1920 × 1080)">
+  <img src="logo/piq-tinta.svg" alt="piq." style="position:absolute;left:96px;top:96px;height:150px">
+  <span class="rotulo" style="position:absolute;left:100px;top:290px;font-size:34px">sites sob medida · brasil todo</span>
+  <div class="fita" style="width:420px;height:90px;right:-40px;top:110px;transform:rotate(8deg)"></div>
+  <span class="carimbo" style="position:absolute;right:120px;top:300px;font-size:40px">feito do zero</span>
+  <h2 class="titulo" style="position:absolute;right:96px;bottom:96px;font-size:88px;text-align:right">Seu negócio<br>no pique.</h2>
+  <!-- zona livre: meio e centro de baixo (foto de perfil e recado do WhatsApp) -->
+</section>
+
+<!-- =============== CATÁLOGO WHATSAPP =============== -->
+<section class="peca quad s-papel grao" id="catalogo-essencial" data-nome="WhatsApp · catálogo: Essencial (1080 × 1080)">
+  <div class="topo-peca"><img src="logo/piq-tinta.svg" alt="piq."><span class="carimbo" style="font-size:30px">essencial</span></div>
+  <div><h2 class="titulo" style="font-size:190px;white-space:nowrap">R$ 997</h2>
+  <p style="font-size:32px;line-height:1.5;margin-top:32px;font-weight:300">Página única · feita pro celular · botão do WhatsApp · pronta pro Google · no seu domínio</p></div>
+  <div class="pe"><span class="rotulo">até 6x sem juros</span><span class="rotulo">5 a 7 dias</span></div>
+</section>
+<section class="peca quad s-tinta grao" id="catalogo-completo" data-nome="WhatsApp · catálogo: Completo (1080 × 1080)">
+  <div class="topo-peca"><img src="logo/piq-cor-escuro.svg" alt="piq."><span class="carimbo" style="font-size:30px;color:var(--acido)">completo</span></div>
+  <div><h2 class="titulo" style="font-size:150px;white-space:nowrap">R$ 1.397</h2>
+  <p style="font-size:32px;line-height:1.5;margin-top:32px;font-weight:300">Até 5 páginas · galeria de fotos · formulário · tudo do Essencial</p></div>
+  <div class="pe"><span class="rotulo" style="color:var(--xerox)">até 6x sem juros</span><span class="rotulo" style="color:var(--xerox)">5 a 7 dias</span></div>
+</section>
+
+<!-- =============== REELS · ABERTURA (animada, 3 s) =============== -->
+<section class="peca alto s-papel grao anima" id="reels-abertura" data-nome="Reels · abertura animada (1080 × 1920, ~3 s)">
+  <div class="fita a-fita" style="width:520px;height:110px;top:420px;left:120px"></div>
+  <div style="flex:1;display:flex;align-items:center;justify-content:center">
+    <h2 class="titulo a-peso" style="font-size:360px;letter-spacing:-.05em">piq<span class="a-ponto">.</span></h2>
+  </div>
+  <span class="rotulo a-sobe" style="font-size:44px;align-self:center">se fala pique</span>
+</section>
+
+<!-- =============== REELS · FECHAMENTO (animado) =============== -->
+<section class="peca alto s-tinta grao anima" id="reels-fechamento" data-nome="Reels · fechamento animado (1080 × 1920)">
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:60px">
+    <img class="a-pula" src="mascote/pingo-acenando.svg" alt="" style="width:520px">
+    <h2 class="titulo a-peso" style="font-size:120px;text-align:center">Seu negócio<br>no pique.</h2>
+  </div>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:40px" class="a-sobe">
+    <span class="botao" style="font-size:44px">Chama no WhatsApp</span>
+    <img src="logo/piq-cor-escuro.svg" alt="piq." style="height:90px">
+  </div>
+</section>
+
+<script>
+  const q = new URLSearchParams(location.search).get('p');
+  const pecas = [...document.querySelectorAll('.peca')];
+  if (q) {
+    document.body.classList.add('uma');
+    document.getElementById('indice').remove();
+    const alvo = document.getElementById(q);
+    if (alvo) alvo.classList.add('ativa');
+    // ?p=reels-abertura&loop repete a animação
+    if (new URLSearchParams(location.search).has('loop') && alvo) {
+      setInterval(() => { alvo.classList.remove('anima'); void alvo.offsetWidth; alvo.classList.add('anima'); }, 4500);
+    }
+  } else {
+    const ul = document.getElementById('lista');
+    pecas.forEach(p => { ul.insertAdjacentHTML('beforeend', `<li><a href="?p=${p.id}">${p.dataset.nome}</a></li>`); });
+  }
+</script>
+</body>
+</html>

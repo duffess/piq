@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>piq. — 3 rotas de direção visual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@200..900&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sheet:#FAFAF7; --ink:#111110; --mute:#6B6B66; --line:#E2E1DB;
+    --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--sheet);color:var(--ink);font:16px/1.5 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+  .display{font-family:"Unbounded",sans-serif;letter-spacing:-.04em;line-height:.9}
+  .label{font:500 11px/1 "Inter Tight",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+
+  /* ---------- capa ---------- */
+  header.cover{padding:48px 0 72px;border-bottom:1px solid var(--line)}
+  .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:96px}
+  .topbar nav{display:flex;gap:24px}
+  .topbar a{color:inherit;text-decoration:none}
+  .topbar a:hover{text-decoration:underline}
+  .hero{font-size:clamp(120px,22vw,320px);font-weight:300;user-select:none;cursor:default;display:flex;align-items:baseline}
+  .hero span{display:inline-block;transition:font-variation-settings .08s linear}
+  .hero .dot{color:#1FCB5C}
+  .intro{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:56px;max-width:960px}
+  .intro p{font-size:18px;color:#2a2a28}
+  .intro b{font-weight:600}
+  .hint{margin-top:24px;color:var(--mute)}
+
+  /* ---------- rota ---------- */
+  section.rota{padding:96px 0;border-bottom:1px solid var(--line);position:relative}
+  .rhead{display:grid;grid-template-columns:120px 1fr 1fr;gap:32px;align-items:start;margin-bottom:56px}
+  .rnum{font-family:"Unbounded";font-weight:800;font-size:64px;line-height:.9}
+  .rname{font-family:"Unbounded";font-weight:700;font-size:40px;letter-spacing:-.03em;line-height:1}
+  .rhead p{color:#2a2a28;max-width:46ch}
+  .rhead .label{display:block;margin-bottom:12px;color:var(--mute)}
+
+  .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+  .card{border-radius:4px;overflow:hidden;position:relative}
+  .card .cap{position:absolute;left:14px;bottom:12px;font:500 10px/1 "Inter Tight";letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+  .grain::after{content:"";position:absolute;inset:0;background:var(--grain);mix-blend-mode:multiply;opacity:.35;pointer-events:none}
+
+  .wordmark{grid-column:span 8;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center}
+  .wordmark .display{font-size:clamp(96px,14vw,210px)}
+  .stack{grid-column:span 4;display:grid;grid-template-rows:1fr 1fr;gap:16px}
+  .sym{display:flex;align-items:center;justify-content:center}
+  .sizes{display:flex;align-items:flex-end;gap:20px;padding:24px;justify-content:center}
+  .av{border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none}
+  .fav{width:16px;height:16px;display:flex;align-items:center;justify-content:center;flex:none}
+
+  .palette{grid-column:span 12;display:grid;grid-template-columns:2fr 1.4fr 1fr .7fr;gap:16px;margin-top:16px}
+  .sw{height:150px;border-radius:4px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;font-size:13px}
+  .sw b{font:600 11px/1 "Inter Tight";letter-spacing:.12em;text-transform:uppercase}
+  .sw code{font:500 13px/1 "Inter Tight"}
+
+  .apps{grid-column:span 12;display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:16px;margin-top:16px}
+  .post{aspect-ratio:4/5;padding:28px;display:flex;flex-direction:column;justify-content:space-between}
+  .story{aspect-ratio:4/5;padding:28px;display:flex;flex-direction:column;justify-content:space-between}
+  .typo{padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+  .cta{display:inline-flex;align-items:center;gap:10px;padding:14px 20px;border-radius:999px;font:600 15px/1 "Inter Tight";align-self:flex-start}
+  .cta i{width:8px;height:8px;border-radius:50%;display:block}
+
+  .why{display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px;margin-top:40px;font-size:14px;color:#2a2a28}
+  .why h4{font:600 11px/1 "Inter Tight";letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px;color:var(--ink)}
+
+  /* ========== ROTA 01 · LAMBE ========== */
+  .r1 .paper{background:#F2F1EA;color:#121211}
+  .r1 .acid{background:#C8FF2E;color:#121211}
+  .r1 .ink{background:#121211;color:#F2F1EA}
+  .r1 .dot{color:#C8FF2E;-webkit-text-stroke:0}
+  .r1 .paper .dot{color:#121211}
+  .r1 .tape{position:absolute;width:120px;height:30px;background:rgba(200,255,46,.85);transform:rotate(-8deg);top:18px;left:-20px}
+  .r1 .stamp{border:2px solid currentColor;padding:8px 10px;font:700 12px/1 "Unbounded";letter-spacing:.02em;text-transform:uppercase;transform:rotate(-4deg);align-self:flex-start}
+
+  /* ========== ROTA 02 · SINAL ========== */
+  .r2 .white{background:#FFFFFF;color:#0A0A0A;border:1px solid var(--line)}
+  .r2 .blue{background:#2E2BFF;color:#FFFFFF}
+  .r2 .mint{background:#7DF2B4;color:#0A0A0A}
+  .r2 .blue .dot{color:#7DF2B4}
+  .r2 .white .dot{color:#2E2BFF}
+  .r2 .rule{height:1px;background:currentColor;opacity:.25}
+  .r2 .meta{display:flex;justify-content:space-between;font:500 11px/1 "Inter Tight";letter-spacing:.12em;text-transform:uppercase}
+
+  /* ========== ROTA 03 · MATA ========== */
+  .r3 .night{background:#0E1C15;color:#E9F0EA}
+  .r3 .lime{background:#D6FF3D;color:#0E1C15}
+  .r3 .fog{background:#E9F0EA;color:#0E1C15}
+  .r3 .night .dot{color:#D6FF3D}
+  .r3 .fog .dot{color:#0E1C15}
+  .r3 .ring{border-radius:50%;border:3px solid #D6FF3D;display:flex;align-items:center;justify-content:center}
+
+  footer{padding:72px 0 96px}
+  footer ol{margin:24px 0 0 20px;max-width:70ch;color:#2a2a28}
+  footer li{margin-bottom:8px}
+
+  @media (max-width:900px){
+    .intro,.rhead,.why{grid-template-columns:1fr}
+    .wordmark,.stack{grid-column:span 12}
+    .palette{grid-template-columns:1fr 1fr}
+    .apps{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="wrap">
+    <div class="topbar label">
+      <span>piq. — direção visual · rodada 1</span>
+      <nav><a href="#r1">01 Lambe</a><a href="#r2">02 Sinal</a><a href="#r3">03 Mata</a></nav>
+    </div>
+    <h1 class="display hero" id="hero" aria-label="piq."><span>p</span><span>i</span><span>q</span><span class="dot">.</span></h1>
+    <div class="intro">
+      <p><b>piq.</b> (se fala "pique"): energia, ritmo e a espiada antes de pagar. O ponto final é o "pronto": a gente faz, você vê, aí paga.</p>
+      <p>Três rotas pro mesmo nome, todas com pé no <b>underground</b> e cabeça <b>séria</b>. Nenhuma usa fundo preto puro nem azul cobalto. Escolhe uma, ou mistura partes.</p>
+    </div>
+    <p class="hint label">Passa o mouse no título: as letras engordam perto do cursor (Unbounded variável, 200–900).</p>
+  </div>
+</header>
+
+<!-- ===================== ROTA 01 ===================== -->
+<section class="rota r1" id="r1">
+  <div class="wrap">
+    <div class="rhead">
+      <div class="rnum">01</div>
+      <div><span class="label">Rota</span><div class="rname">Lambe</div></div>
+      <p>Cartaz colado no muro: papel quebrado, tinta preta, verde ácido como fita adesiva. Cara de rua e de zine, mas com grid rígido e muito respiro. O underground vem da textura, a seriedade vem da ordem.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card wordmark paper grain">
+        <div class="display" style="font-weight:800">piq<span class="dot">.</span></div>
+        <span class="cap">logo principal · fundo claro</span>
+      </div>
+      <div class="stack">
+        <div class="card sym ink grain">
+          <div class="display" style="font-weight:800;font-size:120px">p<span class="dot">.</span></div>
+          <span class="cap">símbolo · fundo escuro</span>
+        </div>
+        <div class="card sizes paper">
+          <div class="av ink" style="width:96px;height:96px"><span class="display" style="font-weight:800;font-size:46px">p<span class="dot">.</span></span></div>
+          <div class="av ink" style="width:32px;height:32px"><span class="display" style="font-weight:900;font-size:16px">p<span class="dot">.</span></span></div>
+          <div class="fav" style="background:#121211;border-radius:3px"><span class="display" style="font-weight:900;font-size:10px;color:#C8FF2E">p</span></div>
+          <span class="cap">perfil 96 · 32 px · favicon 16 px</span>
+        </div>
+      </div>
+
+      <div class="palette">
+        <div class="sw paper" style="border:1px solid var(--line)"><b>Fundo</b><span>Papel<br><code>#F2F1EA</code></span></div>
+        <div class="sw ink"><b>Texto</b><span>Tinta<br><code>#121211</code></span></div>
+        <div class="sw acid"><b>Ação</b><span>Ácido<br><code>#C8FF2E</code></span></div>
+        <div class="sw" style="background:#8A8A82;color:#fff"><b>Apoio</b><span>Xerox<br><code>#8A8A82</code></span></div>
+      </div>
+
+      <div class="apps">
+        <div class="card post paper grain">
+          <div class="tape"></div>
+          <span class="stamp">sem sinal</span>
+          <div>
+            <div class="display" style="font-weight:800;font-size:44px">Você vê.<br>Depois paga.</div>
+            <p style="margin-top:14px;font-size:14px">Site pronto no seu celular antes de qualquer pagamento.</p>
+          </div>
+          <span class="cap">post 1080 × 1350</span>
+        </div>
+        <div class="card story ink grain">
+          <div class="label" style="opacity:.6">piq. / 5 a 7 dias</div>
+          <div>
+            <div class="display" style="font-weight:800;font-size:56px">No ar<br>em 7<br>dias<span class="dot">.</span></div>
+          </div>
+          <span class="cta acid"><i style="background:#121211"></i>Chama no WhatsApp</span>
+        </div>
+        <div class="card typo paper" style="border:1px solid var(--line)">
+          <span class="label" style="opacity:.6">Tipografia</span>
+          <div class="display" style="font-weight:800;font-size:64px">Aa</div>
+          <div><b>Unbounded 800</b> — títulos, caixa baixa, espaço apertado.<br><b>Texto corrido</b> — sans neutra (provisória: Inter Tight).<br><b>Astralys</b> — só em selos e carimbos.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="why">
+      <div><h4>Força</h4>A mais "rua" das três. Destaca no feed do Instagram e combina com reel de mascote.</div>
+      <div><h4>Risco</h4>A textura em excesso pode puxar pro "artesanal". Regra: textura só em peça social, nunca no logo.</div>
+      <div><h4>Fiel ao briefing?</h4>Branco quebrado como base: sim. Azul e verde: só o verde (ácido).</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ROTA 02 ===================== -->
+<section class="rota r2" id="r2">
+  <div class="wrap">
+    <div class="rhead">
+      <div class="rnum">02</div>
+      <div><span class="label">Rota</span><div class="rname">Sinal</div></div>
+      <p>Suíço underground: branco limpo, grid à vista, números de verdade (prazo, preço) usados como elemento gráfico. Azul ultramar elétrico, puxado pro violeta pra fugir do cobalto, e menta de acento. A mais séria, a que mais aguenta virar agência.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card wordmark white">
+        <div class="display" style="font-weight:600;letter-spacing:-.06em">piq<span class="dot">.</span></div>
+        <span class="cap">logo principal · fundo claro</span>
+      </div>
+      <div class="stack">
+        <div class="card sym blue">
+          <div class="display" style="font-weight:600;font-size:120px;letter-spacing:-.06em">q<span class="dot">.</span></div>
+          <span class="cap">símbolo · fundo escuro</span>
+        </div>
+        <div class="card sizes white">
+          <div class="av blue" style="width:96px;height:96px"><span class="display" style="font-weight:700;font-size:48px">q<span class="dot">.</span></span></div>
+          <div class="av blue" style="width:32px;height:32px"><span class="display" style="font-weight:800;font-size:16px">q<span class="dot">.</span></span></div>
+          <div class="fav" style="background:#2E2BFF;border-radius:3px"><span style="width:6px;height:6px;border-radius:50%;background:#7DF2B4;display:block"></span></div>
+          <span class="cap">perfil 96 · 32 px · favicon 16 px</span>
+        </div>
+      </div>
+
+      <div class="palette">
+        <div class="sw white"><b>Fundo</b><span>Branco<br><code>#FFFFFF</code></span></div>
+        <div class="sw" style="background:#0A0A0A;color:#fff"><b>Texto</b><span>Grafite<br><code>#0A0A0A</code></span></div>
+        <div class="sw blue"><b>Ação</b><span>Ultramar<br><code>#2E2BFF</code></span></div>
+        <div class="sw mint"><b>Acento</b><span>Menta<br><code>#7DF2B4</code></span></div>
+      </div>
+
+      <div class="apps">
+        <div class="card post white">
+          <div class="meta"><span>piq. / 001</span><span>Preço público</span></div>
+          <div>
+            <div class="rule" style="margin-bottom:18px"></div>
+            <div class="display" style="font-weight:600;font-size:76px;letter-spacing:-.06em">R$ 997</div>
+            <p style="margin-top:12px;font-size:14px">Site de uma página, feito do zero. Você vê pronto antes de pagar. Até 6x sem juros.</p>
+          </div>
+          <span class="cap">post 1080 × 1350</span>
+        </div>
+        <div class="card story blue">
+          <div class="meta"><span>Prazo</span><span>5–7 dias</span></div>
+          <div class="display" style="font-weight:600;font-size:44px;letter-spacing:-.05em">Quem<br>responde<br>é quem<br>faz<span class="dot">.</span></div>
+          <span class="cta mint"><i style="background:#2E2BFF"></i>Chama no WhatsApp</span>
+        </div>
+        <div class="card typo white">
+          <span class="label" style="opacity:.6">Tipografia</span>
+          <div class="display" style="font-weight:600;font-size:64px;letter-spacing:-.06em">Aa 01</div>
+          <div><b>Unbounded 600</b> — títulos e números grandes, tracking bem fechado.<br><b>Texto corrido</b> — sans neutra (provisória: Inter Tight).<br><b>Astralys</b> — só em capas de projeto do portfólio.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="why">
+      <div><h4>Força</h4>Mais premium e escalável. Funciona pra barbearia hoje e pra cliente grande amanhã.</div>
+      <div><h4>Risco</h4>Se ficar limpa demais, perde o underground. A rebeldia mora no grid exposto e nos números enormes.</div>
+      <div><h4>Fiel ao briefing?</h4>Branco + azul + verde: sim, é a paleta que vocês já tinham gostado.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ROTA 03 ===================== -->
+<section class="rota r3" id="r3">
+  <div class="wrap">
+    <div class="rhead">
+      <div class="rnum">03</div>
+      <div><span class="label">Rota</span><div class="rname">Mata</div></div>
+      <p>Flyer de festa no Rio: verde-mata quase preto, lima elétrico, contraste alto. É a mais noturna e a mais ousada. Foge do preto da Ctrl R pelo verde, mas é a que mais se afasta do "branco como base".</p>
+    </div>
+
+    <div class="grid">
+      <div class="card wordmark night grain">
+        <div class="display" style="font-weight:900;letter-spacing:-.05em">piq<span class="dot">.</span></div>
+        <span class="cap">logo principal · fundo escuro</span>
+      </div>
+      <div class="stack">
+        <div class="card sym fog">
+          <div class="ring" style="width:130px;height:130px"><span class="display" style="font-weight:900;font-size:70px;color:#0E1C15">p</span></div>
+          <span class="cap">símbolo · fundo claro</span>
+        </div>
+        <div class="card sizes night">
+          <div class="av lime" style="width:96px;height:96px"><span class="display" style="font-weight:900;font-size:50px">p</span></div>
+          <div class="av lime" style="width:32px;height:32px"><span class="display" style="font-weight:900;font-size:17px">p</span></div>
+          <div class="fav" style="background:#D6FF3D;border-radius:50%"><span class="display" style="font-weight:900;font-size:10px;color:#0E1C15">p</span></div>
+          <span class="cap">perfil 96 · 32 px · favicon 16 px</span>
+        </div>
+      </div>
+
+      <div class="palette">
+        <div class="sw night"><b>Fundo</b><span>Mata<br><code>#0E1C15</code></span></div>
+        <div class="sw fog"><b>Texto</b><span>Névoa<br><code>#E9F0EA</code></span></div>
+        <div class="sw lime"><b>Ação</b><span>Lima<br><code>#D6FF3D</code></span></div>
+        <div class="sw" style="background:#2F5A45;color:#E9F0EA"><b>Apoio</b><span>Folha<br><code>#2F5A45</code></span></div>
+      </div>
+
+      <div class="apps">
+        <div class="card post night grain">
+          <div class="label" style="opacity:.6">piq. apresenta</div>
+          <div>
+            <div class="display" style="font-weight:900;font-size:46px;letter-spacing:-.04em">Seu negócio<br>no <span style="color:#D6FF3D">pique</span>.</div>
+            <p style="margin-top:14px;font-size:14px;opacity:.8">Site sob medida, ligado no seu WhatsApp. Pronto em 5 a 7 dias.</p>
+          </div>
+          <span class="cap">post 1080 × 1350</span>
+        </div>
+        <div class="card story lime">
+          <div class="label">Sem 50% antes</div>
+          <div class="display" style="font-weight:900;font-size:44px;letter-spacing:-.04em">Gostou?<br>Aí paga.</div>
+          <span class="cta night"><i style="background:#D6FF3D"></i>Chama no WhatsApp</span>
+        </div>
+        <div class="card typo fog">
+          <span class="label" style="opacity:.6">Tipografia</span>
+          <div class="display" style="font-weight:900;font-size:64px">Aa</div>
+          <div><b>Unbounded 900</b> — títulos pesados, estilo flyer.<br><b>Texto corrido</b> — sans neutra (provisória: Inter Tight).<br><b>Astralys</b> — em chamadas de evento e reels.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="why">
+      <div><h4>Força</h4>A mais memorável e a mais "rolê". O lima no feed é impossível de ignorar.</div>
+      <div><h4>Risco</h4>Escuro como base contraria o briefing e pode parecer balada demais pra clínica e consultório.</div>
+      <div><h4>Fiel ao briefing?</h4>Parcial: o verde sim, o branco como principal não. É a rota provocação.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="label" style="color:var(--mute)">Pra decidir</span>
+    <ol>
+      <li>Qual rota (01, 02 ou 03)? Pode misturar: ex. paleta da 02 com textura da 01.</li>
+      <li>Símbolo: <b>p.</b>, <b>q.</b> ou <b>p</b> no anel?</li>
+      <li>Peso do logo: leve (600), médio (800) ou pesado (900)?</li>
+      <li>Mascote ainda não entrou. Ele nasce depois da rota escolhida.</li>
+    </ol>
+    <p style="margin-top:24px;font-size:13px;color:var(--mute)">Astralys (Antonio Cerri, MyFonts) não carregada aqui: é paga. Texto corrido usa Inter Tight como provisória. Tudo é rascunho de direção, não arte final.</p>
+  </div>
+</footer>
+
+<script>
+  // título: letras engordam perto do mouse
+  const hero = document.getElementById('hero');
+  const letters = [...hero.querySelectorAll('span')];
+  const MIN = 200, MAX = 900, R = 320;
+  function set(x, y){
+    letters.forEach(el=>{
+      const b = el.getBoundingClientRect();
+      const d = Math.hypot(x-(b.left+b.width/2), y-(b.top+b.height/2));
+      const t = Math.max(0, 1 - d/R);
+      el.style.fontVariationSettings = `"wght" ${Math.round(MIN + (MAX-MIN)*t*t)}`;
+    });
+  }
+  window.addEventListener('pointermove', e=>set(e.clientX, e.clientY));
+  hero.addEventListener('pointerleave', ()=>letters.forEach(el=>el.style.fontVariationSettings = `"wght" 300`));
+</script>
+</body>
+</html>
